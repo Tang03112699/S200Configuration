@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S200 BasicPosControl 测试记录</title>
+    <style>
+        /* 全局与排版优化 */
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* 标题样式 */
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            color: #005b96;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+        h2 {
+            font-size: 22px;
+            color: #d9534f; /* 问题标题用醒目颜色 */
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #d9534f;
+        }
+        h2.config-title {
+            color: #005b96; /* 配置标题用蓝色 */
+            border-left-color: #005b96;
+        }
+
+        /* 段落与文本 */
+        p {
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-indent: 2em;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        /* 图片样式优化 */
+        .img-wrapper {
+            text-align: center;
+            margin: 20px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>S200 测试 BasicPosControl 遇到的问题与配置</h1>
+
+        <h2>问题1：控制权下的生命符号出错</h2>
+        <p>在测试时因为网口原因，会出现“控制权下的生命符号出错”的报警。经排查，这个是因为电脑网口驱动原因导致电脑输出信号超时引起的。</p>
+
+        <h2 class="config-title">测试 S200 详情配置</h2>
+        
+        <div class="img-wrapper">
+            <img src="https://raw.githubusercontent.com/Tang03112699/Image-Repository/e7983370a3588d2c113174d2439bdc21a1fcee13/epos%E9%85%8D%E7%BD%AE.png" alt="EPOS配置截图">
+        </div>
+        <p>这里如果想走 EPOS 模式，一定要选择<span class="highlight">驱动到 PLC</span>。</p>
+
+        <div class="img-wrapper">
+            <img src="https://raw.githubusercontent.com/Tang03112699/Image-Repository/e7983370a3588d2c113174d2439bdc21a1fcee13/%E5%AE%9A%E4%BD%8D%E6%A8%A1%E5%BC%8F.png" alt="定位模式截图">
+        </div>
+        <p>这里建议选择“定位”模式。如果不选择定位，后续可能会出现电机堵转的报错。</p>
+
+        <div class="img-wrapper">
+            <img src="https://raw.githubusercontent.com/Tang03112699/Image-Repository/e7983370a3588d2c113174d2439bdc21a1fcee13/%E6%8A%B1%E9%97%B8%E8%BE%93%E5%87%BA.png" alt="抱闸输出截图">
+        </div>
+        <p>关于抱闸输出配置：第一个选项才是使能输出抱闸；如果选择第二个，会出现上电自动输出抱闸的现象，需注意区分。</p>
+
+        <h2>PLC 上使能报错：伺服参数不对（限位、加减速）</h2>
+        <div class="img-wrapper">
+            <img src="https://raw.githubusercontent.com/Tang03112699/Image-Repository/e7983370a3588d2c113174d2439bdc21a1fcee13/%E5%8A%9F%E8%83%BD%E5%9D%97%E6%9C%AA%E4%B8%BAtrue.png" alt="功能块参数截图">
+        </div>
+        <p>遇到此报错时，请确保<span class="highlight">轴停止 (CancelTransing)</span> 和 <span class="highlight">轴暂停 (IntermediateStop)</span> 这两个参数均设置为 True。</p>
+    </div>
+</body>
+</html>
